@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q-IDS System Flowchart</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1400px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+        .description {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .description h2 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .description h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .description ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .description li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .description nested-ul {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+        .description hr {
+            border: none;
+            border-top: 2px solid #667eea;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Q-IDS System Flowchart</h1>
+        
+        <div class="mermaid">
+graph TD
+    A[Network Traffic] --> B{Data Source}
+    B -->|Synthetic| C["📊 Generate Synthetic Data<br/>Random Features"]
+    B -->|Real| D["📊 Load Real Datasets<br/>NSL-KDD | CIC-IDS2017<br/>UNSW-NB15"]
+    
+    C --> E["🔍 Data Ingestion<br/>Label Encoding"]
+    D --> E
+    
+    E --> F["📂 Raw Data Loaded<br/>Features + Labels"]
+    
+    F --> G["⚙️ Preprocessing Layer"]
+    G --> G1["🔧 StandardScaler<br/>MinMaxScaler"]
+    G --> G2["📉 PCA<br/>Dimensionality Reduction"]
+    G --> G3["⚖️ Class Weighting<br/>Balance Dataset"]
+    G1 --> H["✓ Processed Data"]
+    G2 --> H
+    G3 --> H
+    
+    H --> I["🎯 Train/Test Split<br/>80/20 Stratified"]
+    
+    I --> J["🌟 Feature Enhancement"]
+    J --> J1["📊 Classical Features<br/>Statistical Properties"]
+    J --> J2["⚛️ Quantum Features<br/>Angle Encoding + Entanglement"]
+    J1 --> K["✨ Enhanced Features"]
+    J2 --> K
+    
+    K --> L{🤖 Model Training}
+    
+    L -->|Classical| M["🔵 Classical ML<br/>SVM RBF/Poly/Linear<br/>Random Forest<br/>MLP Neural Network"]
+    L -->|Quantum| N["🟣 Quantum-Enhanced<br/>Quantum SVM<br/>Quantum Kernels<br/>Swap Test Circuits"]
+    
+    M --> O["✅ Trained Models"]
+    N --> O
+    
+    O --> P["📊 Model Evaluation"]
+    P --> P1["📈 Metrics<br/>Accuracy, Precision<br/>Recall, F1-Score"]
+    P --> P2["📉 Advanced Analysis<br/>ROC-AUC, Confusion<br/>Matrix, Cross-Validation"]
+    P1 --> Q["🏆 Model Performance"]
+    P2 --> Q
+    
+    Q --> R["🎖️ Select Best Model<br/>Highest F1/AUC"]
+    
+    R --> S["🚀 Real-Time Detection"]
+    
+    S --> T{📨 New Traffic Flow}
+    T -->|Single Flow| U["⚡ Real-Time Process<br/>StandardScaler Transform"]
+    T -->|Batch| V["⚡ Batch Process<br/>Multiple Flows"]
+    
+    U --> W["🔮 Model Inference<br/>predict_proba"]
+    V --> W
+    
+    W --> X["📊 Get Prediction<br/>+ Confidence Score"]
+    
+    X --> Y{🎯 Threshold Classifier<br/>conf >= 0.5?}
+    
+    Y -->|conf < 0.5| Z1["✅ Normal Traffic<br/>Log as Safe"]
+    Y -->|conf >= 0.5| Z2["⚠️ Attack Detected<br/>Generate Alert"]
+    
+    Z2 --> AA["🔴 Severity Classification<br/>CRITICAL ≥0.9<br/>HIGH ≥0.75<br/>MEDIUM ≥0.6<br/>LOW <0.6"]
+    
+    AA --> AB["📋 Apply Policies<br/>& Response Rules"]
+    
+    Z1 --> AC["🔄 Dashboard Update"]
+    AB --> AC
+    
+    AC --> AD["🌐 React/Vite Dashboard<br/>FastAPI Backend<br/>WebSocket Updates"]
+    
+    AD --> AE["👤 User Interface<br/>View Alerts, Stats<br/>& Trends"]
+        </div>
+
+        <div class="description">
+            <h2>📋 Algorithms by Stage</h2>
+            <hr style="margin: 20px 0; border: none; border-top: 2px solid #667eea;">
+            
+            <h3 style="color: #764ba2;">1️⃣ Data Ingestion</h3>
+            <ul>
+                <li><strong>Dataset Loaders:</strong> NSL-KDD, CIC-IDS2017, UNSW-NB15, Synthetic data generators</li>
+                <li><strong>Categorical Encoding:</strong> Label encoding for categorical network features</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">2️⃣ Preprocessing & Feature Engineering</h3>
+            <ul>
+                <li><strong>Feature Scaling:</strong> StandardScaler (z-score normalization), MinMaxScaler</li>
+                <li><strong>Dimensionality Reduction:</strong> Principal Component Analysis (PCA)</li>
+                <li><strong>Data Balancing:</strong> Class weight adjustment for imbalanced datasets</li>
+                <li><strong>Train/Test Split:</strong> Stratified 80/20 split with random state for reproducibility</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">3️⃣ Quantum Feature Enhancement</h3>
+            <ul>
+                <li><strong>Angle Encoding:</strong> Parameterized rotation gates (RY gates) encoding classical features</li>
+                <li><strong>Entanglement Layers:</strong> CNOT gates for ring entanglement between qubits</li>
+                <li><strong>Quantum Kernel Estimation:</strong> Swap test circuits for fidelity-based kernel computation</li>
+                <li><strong>Quantum Circuits:</strong> Qiskit-based circuits with 8-16 qubits (NISQ-compatible)</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">4️⃣ Classical Model Training</h3>
+            <ul>
+                <li><strong>Support Vector Machines (SVM):</strong>
+                    <ul style="margin-top: 5px;">
+                        <li>RBF Kernel (Radial Basis Function)</li>
+                        <li>Polynomial Kernel (degree 3)</li>
+                        <li>Linear Kernel</li>
+                    </ul>
+                </li>
+                <li><strong>Random Forest:</strong> Ensemble of decision trees with bootstrap sampling</li>
+                <li><strong>Multi-Layer Perceptron (MLP):</strong> Neural network with backpropagation</li>
+                <li><strong>Regularization:</strong> C parameter tuning for SVM, L2 penalty for MLP</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">5️⃣ Quantum-Enhanced Model Training</h3>
+            <ul>
+                <li><strong>Quantum SVM (QSVM):</strong> SVM with precomputed quantum kernel matrices</li>
+                <li><strong>Quantum Kernel Method:</strong> Fidelity-based kernel using quantum circuits</li>
+                <li><strong>Hybrid Optimization:</strong> Classical SVM trained on quantum-computed features</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">6️⃣ Model Evaluation Metrics</h3>
+            <ul>
+                <li><strong>Classification Metrics:</strong> Accuracy, Precision, Recall, F1-Score</li>
+                <li><strong>ROC Analysis:</strong> ROC-AUC Score, ROC Curves</li>
+                <li><strong>Confusion Matrix:</strong> True Positives, False Positives, True Negatives, False Negatives</li>
+                <li><strong>Cross-Validation:</strong> K-fold validation for robust model assessment</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">7️⃣ Real-Time Detection</h3>
+            <ul>
+                <li><strong>Single Flow Detection:</strong> Real-time classification of individual network flows</li>
+                <li><strong>Batch Processing:</strong> Efficient processing of multiple flows simultaneously</li>
+                <li><strong>Confidence Scoring:</strong> Probability estimates using predict_proba()</li>
+                <li><strong>Threshold-Based Classification:</strong> Configurable decision boundary (default: 0.5)</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">8️⃣ Alert Management & Response</h3>
+            <ul>
+                <li><strong>Severity Classification:</strong> LOW, MEDIUM, HIGH, CRITICAL based on confidence scores</li>
+                <li><strong>Confidence-Based Mapping:</strong>
+                    <ul style="margin-top: 5px;">
+                        <li>≥ 0.9 → CRITICAL</li>
+                        <li>≥ 0.75 → HIGH</li>
+                        <li>≥ 0.6 → MEDIUM</li>
+                        <li>&lt; 0.6 → LOW</li>
+                    </ul>
+                </li>
+                <li><strong>Alert Generation:</strong> Timestamped alerts with feature attribution</li>
+                <li><strong>Policy Enforcement:</strong> Automated response triggers</li>
+            </ul>
+
+            <h3 style="color: #764ba2;">9️⃣ Dashboard & Visualization</h3>
+            <ul>
+                <li><strong>Real-Time Visualization:</strong> React/TypeScript frontend with Vite</li>
+                <li><strong>Data Aggregation:</strong> Statistical summaries and trending</li>
+                <li><strong>Chart Rendering:</strong> Time-series, bar, and distribution charts</li>
+                <li><strong>Backend API:</strong> FastAPI / Flask REST endpoints</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentsync();
+    </script>
+</body>
+</html>

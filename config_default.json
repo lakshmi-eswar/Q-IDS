@@ -1,0 +1,52 @@
+{
+  "data": {
+    "dataset": "synthetic",
+    "n_samples": 10000,
+    "n_features": 20,
+    "malicious_ratio": 0.2,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "preprocessing": {
+    "scaling_method": "minmax",
+    "apply_pca": false,
+    "n_pca_components": 16,
+    "balance_strategy": "undersample",
+    "handle_missing": "mean",
+    "missing_threshold": 0.5
+  },
+  "quantum": {
+    "n_qubits": 8,
+    "feature_selector": "quantum_inspired",
+    "shots": 1024,
+    "entangle": true,
+    "backend": "aer_simulator",
+    "max_features": 8,
+    "reps": 1
+  },
+  "classical_ml": {
+    "svm_kernel": "rbf",
+    "svm_C": 1.0,
+    "svm_gamma": "scale",
+    "svm_probability": true,
+    "rf_n_estimators": 100,
+    "rf_max_depth": null,
+    "mlp_hidden": [64, 32],
+    "mlp_activation": "relu",
+    "mlp_learning_rate": 0.001,
+    "mlp_max_iterations": 1000
+  },
+  "detection": {
+    "threshold": 0.5,
+    "alert_log": "alerts.log",
+    "min_confidence_alert": 0.6,
+    "min_confidence_block": 0.9
+  },
+  "experiment": {
+    "random_state": 42,
+    "cv_folds": 5,
+    "verbose": true,
+    "save_models": true,
+    "model_path": "models/"
+  }
+}

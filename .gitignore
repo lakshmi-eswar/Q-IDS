@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+config.db
+
+# Build and generated output
+build/
+dist/
+results/
+
+# Frontend
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+dashboard/frontend/.vite/
+
+# Dashboard backend artifacts
+dashboard/backend/__pycache__/
+dashboard/backend/logs/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+#datasets
+data/
+data/
+node_modules/
+dashboard/frontend/node_modules/
+# datasets
+data/
+
+# node dependencies
+node_modules/
+dashboard/frontend/node_modules/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# environment
+.env

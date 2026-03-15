@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q-IDS Project Flowchart</title>
+
+<!-- Mermaid CDN -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        padding: 30px;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        width: 95%;
+        max-width: 1400px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .mermaid {
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Q-IDS: Classical vs Quantum Intrusion Detection Flowchart</h1>
+
+    <div class="mermaid">
+graph TD
+
+A[Network Traffic Data] 
+--> B[Data Ingestion<br/>Real Datasets / Synthetic]
+
+B --> C[Data Preprocessing<br/>Encoding + Scaling + PCA]
+
+C --> D[Train-Test Split<br/>Stratified 80/20]
+
+D --> E[Feature Engineering]
+
+E --> F{Model Training}
+
+%% Classical Branch
+F -->|Classical ML| G[Support Vector Machine]
+F -->|Classical ML| H[Random Forest]
+F -->|Classical ML| I[MLP Neural Network]
+
+%% Quantum Branch
+F -->|Quantum ML| J[Quantum Feature Mapping]
+J --> K[Quantum Kernel Computation]
+K --> L[Quantum SVM (QSVM)]
+
+%% Evaluation
+G --> M[Classical Model Evaluation<br/>Accuracy, Precision, Recall, F1]
+H --> M
+I --> M
+
+L --> N[Quantum Model Evaluation<br/>Accuracy, Precision, Recall, F1]
+
+M --> O[Comparative Analysis<br/>Classical vs Quantum]
+N --> O
+
+O --> P[Select Best Model]
+
+P --> Q[Real-Time Detection System]
+
+Q --> R[New Network Flow]
+
+R --> S[Preprocessing + Scaling]
+
+S --> T[Model Inference]
+
+T --> U{Attack Probability ≥ 0.5?}
+
+U -->|No| V[Normal Traffic<br/>Log as Safe]
+U -->|Yes| W[Attack Detected<br/>Generate Alert]
+
+W --> X[Severity Classification<br/>LOW / MEDIUM / HIGH / CRITICAL]
+
+V --> Y[Dashboard Update]
+X --> Y
+
+Y --> Z[User Interface<br/>View Alerts & Statistics]
+
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        flowchart: {
+            curve: 'basis',
+            padding: 20
+        }
+    });
+</script>
+
+</body>
+</html>

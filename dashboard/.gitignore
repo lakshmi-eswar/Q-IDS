@@ -1,0 +1,73 @@
+# .gitignore for Q-IDS Dashboard
+
+# Frontend
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+dashboard/frontend/.vite/
+dashboard/frontend/.env.local
+dashboard/frontend/.env.*.local
+dashboard/frontend/*.log
+dashboard/frontend/npm-debug.log*
+dashboard/frontend/yarn-debug.log*
+dashboard/frontend/yarn-error.log*
+dashboard/frontend/.DS_Store
+
+# Backend
+dashboard/backend/__pycache__/
+dashboard/backend/*.py[cod]
+dashboard/backend/*$py.class
+dashboard/backend/*.so
+dashboard/backend/.Python
+dashboard/backend/build/
+dashboard/backend/develop-eggs/
+dashboard/backend/dist/
+dashboard/backend/downloads/
+dashboard/backend/eggs/
+dashboard/backend/.eggs/
+dashboard/backend/lib/
+dashboard/backend/lib64/
+dashboard/backend/parts/
+dashboard/backend/sdist/
+dashboard/backend/var/
+dashboard/backend/wheels/
+dashboard/backend/pip-wheel-metadata/
+dashboard/backend/share/python-wheels/
+dashboard/backend/*.egg-info/
+dashboard/backend/.installed.cfg
+dashboard/backend/*.egg
+dashboard/backend/MANIFEST
+dashboard/backend/.env
+dashboard/backend/.venv
+dashboard/backend/env/
+dashboard/backend/venv/
+dashboard/backend/.pytest_cache/
+dashboard/backend/.coverage
+dashboard/backend/htmlcov/
+dashboard/backend/logs/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Environment
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,13 @@
+{
+  "packets_per_second_min": 100,
+  "packets_per_second_max": 5000,
+  "connections_active": 156,
+  "alert_simulation_enabled": true,
+  "alert_probability": 0.3,
+  "model_type": "QSVM",
+  "monitoring_interface": "eth0",
+  "features_dimension": 20,
+  "traffic_profile": "balanced",
+  "live_capture_enabled": true,
+  "network_monitoring": false
+}
